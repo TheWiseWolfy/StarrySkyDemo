@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b6r6l5bgpvdwq"
+
+[deps]
+
+files=["res://raw_vertices.y.translation", "res://raw_vertices.z.translation"]
+
+source_file="res://raw_vertices.csv"
+dest_files=["res://raw_vertices.y.translation", "res://raw_vertices.z.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

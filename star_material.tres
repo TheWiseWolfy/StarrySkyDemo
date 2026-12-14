@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cmj8bw6lqdwhh"]
+
+[ext_resource type="Shader" uid="uid://dcykmnvauodiw" path="res://star_shader.gdshader" id="1_soy2t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_soy2t")
+shader_parameter/star_color = Color(0.81986564, 0.6107865, 1, 1)
+shader_parameter/hue_amount = 0.3910000185725
+shader_parameter/base_radius = 0.01999999955297
+shader_parameter/ring_step = 0.051000001723980004
+shader_parameter/feather = 0.15000000596046
+shader_parameter/size_variation = 0.56800002698
+shader_parameter/twinkle_speed = 2.26900010451762
+shader_parameter/twinkle_amount = 0.5

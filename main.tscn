@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bpnl81k232cnb"]
+
+[ext_resource type="PackedScene" uid="uid://btyyhyfkxfy0q" path="res://star_billboards.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c74lq1dogpgnr" path="res://Model/20231011_orange_d_render_mine.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cny2ox75gdwic" path="res://angel.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bwggrf7sbmkcv" path="res://addons/JehenoAdvancedFirstPersonController/PlayerCharacter/player_character_scene.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://d3i74mhopy4nw" path="res://Stars.blend" id="5_lquwl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l18hh"]
+sky_top_color = Color(0.047557615, 0.04755766, 0.047557645, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+sky_curve = 0.027976591
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+sun_angle_max = 31.2
+
+[sub_resource type="Sky" id="Sky_bo5yr"]
+sky_material = SubResource("ProceduralSkyMaterial_l18hh")
+
+[sub_resource type="Environment" id="Environment_vttxa"]
+background_mode = 2
+sky = SubResource("Sky_bo5yr")
+ambient_light_source = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.7
+glow_bloom = 0.5
+fog_light_color = Color(0, 0, 0, 1)
+fog_light_energy = 0.0
+fog_density = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vttxa"]
+size = Vector3(400, 0.1, 400)
+
+[node name="Node3D" type="Node3D" unique_id=1684000604]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1852611727]
+environment = SubResource("Environment_vttxa")
+
+[node name="StarRoot" parent="." unique_id=270048819 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 8.485936, 2.785737, -1.3110433)
+
+[node name="StarRoot2" parent="." unique_id=1830100432 instance=ExtResource("3_h2yge")]
+transform = Transform3D(-0.0057283244, -3.0832357e-08, -0.20992184, -3.1709114e-08, -0.20999998, 3.170911e-08, -0.20992184, 3.2562266e-08, 0.0057283244, 12.812849, 6.34245, -0.19721794)
+
+[node name="20231011orange_d_render2" parent="." unique_id=460637169 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(12.071049, 0, 3.2465036, 0, 12.5, 0, -3.2465036, 0, 12.071049, 28.019476, -2.8323126, -2.87221)
+
+[node name="PlayerCharacter" parent="." unique_id=1631114635 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 28.338478, -2.0996757, -3.1401248)
+walk_speed = 0.2
+run_speed = 2.0
+
+[node name="Floor" type="RigidBody3D" parent="." unique_id=1867276165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8138988, 0)
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=80975736]
+shape = SubResource("BoxShape3D_vttxa")
+
+[node name="Stars" parent="." unique_id=1192062448 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.519192, 5948.498, -1.789124)
